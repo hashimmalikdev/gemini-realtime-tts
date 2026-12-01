@@ -18,7 +18,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Defines the Gemini model used for real-time audio generation.
-MODEL = "models/gemini-3.1-flash-live-preview"
+MODEL = "models/gemini-3.8-live"
 
 # Initializes the Gemini API client with the API key and API version.
 client = genai.Client(
@@ -29,10 +29,6 @@ client = genai.Client(
 # Configures Gemini Live API for audio responses, reasoning, voice, safety, and context compression.
 CONFIG = types.LiveConnectConfig(
     response_modalities=["AUDIO"],
-
-    thinking_config=types.ThinkingConfig(
-        thinking_level="MINIMAL",
-    ),
 
     speech_config=types.SpeechConfig(
         voice_config=types.VoiceConfig(
